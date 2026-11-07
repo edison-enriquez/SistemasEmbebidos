@@ -1,0 +1,40 @@
+diff --git a/arch/xtensa/core/vector_handlers.c b/arch/xtensa/core/vector_handlers.c
+index 6ce2ac71a75..1285f689f6e 100644
+--- a/arch/xtensa/core/vector_handlers.c
++++ b/arch/xtensa/core/vector_handlers.c
+@@ -292,6 +292,13 @@ static ALWAYS_INLINE void isr_enter_hook(void)
+ #endif
+ }
+ 
++static ALWAYS_INLINE void isr_exit_hook(void)
++{
++#if defined(CONFIG_TRACING_ISR)
++	sys_trace_isr_exit();
++#endif
++}
++
+ static inline void *return_to(void *interrupted)
+ {
+ #ifdef CONFIG_MULTITHREADING
+@@ -518,6 +525,7 @@ __unused static void xtensa_handle_irq_lvl(int irq_lvl)
+ 		isr_enter_hook();                                                                  \
+ 		usage_stop();                                                                      \
+ 		xtensa_handle_irq_lvl(l);                                                          \
++		isr_exit_hook();                                                                   \
+ 		return return_to(interrupted_stack);                                               \
+ 	}
+ 
+diff --git a/subsys/tracing/sysview/tracing_sysview.h b/subsys/tracing/sysview/tracing_sysview.h
+index 07bd0ca6980..2f879849209 100644
+--- a/subsys/tracing/sysview/tracing_sysview.h
++++ b/subsys/tracing/sysview/tracing_sysview.h
+@@ -644,6 +644,9 @@ void sys_trace_thread_info(struct k_thread *thread);
+ 
+ void sys_trace_idle(void);
+ void sys_trace_idle_exit(void);
++void sys_trace_isr_enter(void);
++void sys_trace_isr_exit(void);
++void sys_trace_isr_exit_to_scheduler(void);
+ 
+ void sys_trace_k_thread_create(struct k_thread *new_thread, size_t stack_size, int prio);
+ void sys_trace_k_thread_user_mode_enter(k_thread_entry_t entry, void *p1, void *p2, void *p3);

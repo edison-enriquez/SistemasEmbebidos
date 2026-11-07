@@ -1,0 +1,11 @@
+# El ESP32 no declara soporte de RTT en Zephyr; se habilita aqui para guardar la traza
+# de SystemView en un buffer de RAM que luego se extrae del emulador.
+config HAS_SEGGER_RTT
+	bool
+	default y
+
+config EXPERIMENTO
+	int "Experimento a ejecutar"
+	default 1
+
+source "Kconfig.zephyr"
