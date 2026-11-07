@@ -1,0 +1,21 @@
+# Compilacion de PlatformIO / ESP-IDF / Zephyr
+.pio/
+build/
+Guias/
+managed_components/
+sdkconfig.esp32dev
+sdkconfig.old
+
+# Configuracion local de VS Code (rutas absolutas de cada PC)
+**/.vscode/*
+!Practica3_Depuracion_Wokwi/debug_wokwi/.vscode/launch.json
+
+# Trazas que graba cada estudiante (las de referencia estan en las carpetas SystemView)
+**/trazas/*.svdat
+
+# Python y sistema
+__pycache__/
+*.pyc
+~$*
+Thumbs.db
+.DS_Store
