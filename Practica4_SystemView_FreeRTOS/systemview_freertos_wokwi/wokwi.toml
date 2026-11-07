@@ -1,0 +1,6 @@
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf = '.pio/build/esp32dev/firmware.elf'
+# Expone el puerto serie del ESP32 simulado en localhost:4000 (RFC2217) para capturar la traza
+rfc2217ServerPort = 4000
