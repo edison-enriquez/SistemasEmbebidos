@@ -1,0 +1,10 @@
+[wokwi]
+version = 1
+# Demostracion que se simula. Para otra, cambie demo1 por demo2 ... demo8 y reinicie Wokwi.
+# Si compila con PlatformIO (build_flags = -DDEMO=n), use en su lugar:
+#   firmware = '.pio/build/esp32dev/firmware.bin'
+#   elf      = '.pio/build/esp32dev/firmware.elf'
+firmware = 'fw/demo1/firmware.bin'
+elf = 'fw/demo1/firmware.elf'
+# Expone el puerto serie del ESP32 simulado en localhost:4000 (RFC2217) para capturar la traza
+rfc2217ServerPort = 4000
